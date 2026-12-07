@@ -1,0 +1,76 @@
+# How Web Applications Work
+
+To identify an anomaly, we should first understand how the technology works. Applications use specific protocols to communicate with each other. In this case, web applications communicate using the Hyper-Text Transfer Protocol (HTTP). Let's take a look at how the HTTP protocol works.
+
+First of all, it's important to know that the HTTP protocol is on layer 7 of the OSI model. This means that protocols such as Ethernet, IP, TCP, and SSL are used before the HTTP protocol.
+
+<img width="528" height="368" alt="image" src="https://github.com/user-attachments/assets/4e83862a-52a3-43dc-ba88-e8971e7fa97b" />
+
+HTTP communication is between the server and the client. First, the client requests a specific resource from the server. The server receives the HTTP request and sends an (HTTP response) back to the client after passing the request through certain controls and processes. The client's device receives the response and displays the requested resource in an appropriate format.
+
+<img width="436" height="147" alt="image" src="https://github.com/user-attachments/assets/c97629cd-4d78-4d6f-ab08-27a0fa27af4e" />
+
+Let's take a closer look at HTTP requests and HTTP responses.
+
+## HTTP Requests
+
+An HTTP request is used to retrieve a specific resource from a web server. This resource can be an HTML file, a video, JSON data, etc. The web server's job is to process the response received and present it to the user.
+
+All requests must conform to a standard HTTP format so that web servers can understand the request. If the request is sent in a different format, the web server will not recognize it and will return an error to the user, or the web server may not be able to provide service (which is another type of attack).
+
+<img width="817" height="173" alt="image" src="https://github.com/user-attachments/assets/ac5ff67e-8028-4b28-92aa-c47cafeb9f5e" />
+
+An HTTP request consists of a request line, request headers, and a request message body. The request line consists of the HTTP method and the resource requested from the web server. The request headers contain certain headers that the server will process. The request message body contains the data to be sent to the server.
+
+The image above shows an example of an HTTP request. Let's examine this HTTP request line by line.
+
+- The GET method indicates that the resource "/" is being requested from the server. Because there is no name, a symbol like "/" means that the main page of the web server is being requested.
+- Nowadays there are web applications that belong to more than one domain found on a single web server, so browsers use the "Host" header to identify which domain the requested resource belongs to.
+- When a web application wants to store information on the client's device, it stores it in a "cookie" header. Cookies are typically used to store session information. This saves you from having to re-enter your username and password when you visit a web application that requires you to log in.
+- The “Upgrade-Insecure-Requests” header indicates that the client wants to communicate using encryption (SSL).
+- The “User-Agent” header contains information about the client's browser and operating system. Web servers use this information to send specific HTTP responses to the client. You can find some automated vulnerability scanners by looking under this header.
+- The type of data requested is in the “Accept” header.
+- The type of encoding accepted by the client is found in the “Accept-Encoding” header. You can usually find the names of compression algorithms under this header.
+- The “Accept-Language” header contains the client's language information. The web server uses this information to display the prepared content in the client's language.
+- The “Connection” header shows how the HTTP connection is made. If there is data such as "close", it means that the TCP connection will be closed after receiving the HTTP response. If you see "keep-alive", this means that the connection will be maintained.
+- An empty line is inserted between the HTTP request header and the HTTP request message body to create a partition.
+- Any other data to be sent to the web application is in the Request Message Body. If the HTTP POST method is used, then the POST parameters can be found here.
+
+## HTTP Responses
+
+When the web server receives an HTTP request, it performs the necessary checks and processes and then sends the requested resource to the client. There is no standard process, as there are many technologies and designs involved. The server may pull data from the database depending on what the requested resource is, or it may process the incoming data. However, the HTTP Response Message must reach the client after all the processing.
+
+An HTTP response message contains a Status Line, Response Headers, and a Response Body. The Status line contains the status code (e.g. 200: OK) and HTTP protocol information. Within the Response Header, some headers are used for a variety of purposes. The Response Body contains information about the requested resource.
+
+If a web page has been requested, there will usually be HTML code in the Response Body. When the client receives the HTML code, the web browser will process the HTML code and display the web page.
+
+<img width="581" height="373" alt="image" src="https://github.com/user-attachments/assets/7531a9c0-09dc-4441-b57b-a739fb7aaf88" />
+
+You can see an HTTP response request in the image above. Let's examine an HTTP response request using this image.
+
+### Status Line
+
+The Status Line contains information about the HTTP version and the HTTP Response Status Code. The HTTP Response Status Code is used to describe the status of the request. There are many HTTP response status codes, but they can be summarized as follows:
+
+- 100-199: Informational responses
+- 200-299: Successful responses
+- 300-399: Redirection messages
+- 400-499: Client error responses
+- 500-599: Server error responses
+
+### Response Headers
+
+Here are some HTTP Response Headers that you may encounter frequently:
+
+- **Date:** The exact time the server sent the HTTP Response to the client.
+- **Connection:** This indicates how the connection is handled, just like the HTTP Request header.
+- **Server:** It informs about the operating system of the server and the version of the web server.
+- **Last-Modified:** It provides information about when the requested resource was modified. This header is used by the caching mechanism.
+- **Content-Type:** The type of data being sent.
+- **Content-Length:** The size of the data sent.
+
+### Response Body
+
+The HTTP response body contains the resource sent by the server and requested by the client.
+
+<img width="528" height="154" alt="image" src="https://github.com/user-attachments/assets/4e105067-34bd-4ac7-bc80-579295c12f14" />
