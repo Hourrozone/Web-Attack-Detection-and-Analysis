@@ -16,7 +16,7 @@ OWASP publishes this list every few years to highlight the vulnerabilities that 
 
 At the time of the original learning material, the latest release was the **OWASP Top 10 – 2021**.
 
-(image here)
+<img width="889" height="249" alt="image" src="https://github.com/user-attachments/assets/e8f30f40-5c86-4cef-a731-8cb14411af2d" />
 
 ### 2.1 OWASP Top 10 – 2021 Categories
 
